@@ -1,0 +1,207 @@
+/* public/css/style.css — Painel da Cozinha */
+
+:root {
+    --azul: #1F5C99;
+    --azul-claro: #2E75B6;
+    --verde: #1E7145;
+    --verde-claro: #D9EAD3;
+    --laranja: #C55A11;
+    --vermelho: #A4262C;
+    --cinza-fundo: #F4F6F8;
+    --cinza-texto: #333;
+    --cinza-borda: #E2E5E9;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--cinza-fundo);
+    color: var(--cinza-texto);
+    padding: 32px;
+    line-height: 1.4;
+}
+
+h1 {
+    margin-bottom: 20px;
+    font-size: 1.6rem;
+    color: #1a1a2e;
+}
+
+a { color: inherit; }
+
+/* Mensagens */
+.mensagem-sucesso {
+    background: var(--verde-claro);
+    color: var(--verde);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-weight: 600;
+}
+
+.vazio {
+    color: #888;
+    padding: 24px;
+    text-align: center;
+}
+
+/* Filtro por terminal */
+.filtros {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    padding: 14px 18px;
+    border-radius: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+}
+.filtros label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #555;
+}
+.filtros select {
+    padding: 8px 12px;
+    border: 1px solid var(--cinza-borda);
+    border-radius: 6px;
+    background: white;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+.filtros select:focus {
+    outline: none;
+    border-color: var(--azul);
+}
+
+/* Lista de pedidos */
+.lista-pedidos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 16px;
+}
+.card-pedido {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: white;
+    padding: 18px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--cinza-texto);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    border-left: 6px solid #ccc;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.card-pedido:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+.card-pedido .numero {
+    font-weight: 700;
+    font-size: 1.05rem;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.card-pedido .status {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #777;
+}
+
+/* Cores diferentes por status */
+.status-novo        { border-left-color: var(--azul); }
+.status-em_preparo  { border-left-color: var(--laranja); }
+.status-finalizado  { border-left-color: var(--verde); }
+.status-cancelado   { border-left-color: var(--vermelho); opacity: 0.6; }
+
+/* Badge do terminal */
+.badge-totem {
+    display: inline-block;
+    background-color: var(--azul-claro);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 12px;
+    width: fit-content;
+}
+
+.totem-detalhe {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--azul-claro);
+    background: #EAF2FA;
+    padding: 4px 12px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+/* Detalhes do pedido */
+.btn-voltar {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: var(--azul);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+.btn-voltar:hover { text-decoration: underline; }
+
+.status-atual {
+    margin-bottom: 16px;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.itens-pedido {
+    background: white;
+    border-radius: 10px;
+    padding: 8px 20px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.linha-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 14px 0;
+    border-bottom: 1px solid #eee;
+    gap: 12px;
+}
+.linha-item:last-child { border-bottom: none; }
+.descricao-produto {
+    color: #888;
+    font-size: 0.8rem;
+}
+
+.acoes-pedido { display: flex; gap: 12px; }
+.btn-cancelar {
+    background: var(--vermelho);
+    color: white;
+    padding: 12px 32px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.12s ease;
+}
+.btn-confirmar {
+    background: var(--verde);
+    color: white;
+    padding: 12px 32px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.12s ease;
+}
+.btn-cancelar:hover, .btn-confirmar:hover { opacity: 0.88; }
